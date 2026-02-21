@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bapu Dairy | बापू डेअरी - ताजे आणि शुद्ध</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-red: #e41e26; --secondary-red: #b3141a; --bg: #fdfdfd; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg); color: #333; }
+        
+        /* Header & Logo Section */
+        header { background: white; padding: 20px 10px; text-align: center; border-bottom: 5px solid var(--primary-red); position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .logo-img { height: 100px; margin-bottom: 10px; }
+        .tagline { font-size: 1.1rem; color: var(--primary-red); font-weight: 700; letter-spacing: 1px; }
+
+        .container { max-width: 900px; margin: 20px auto; padding: 10px; }
+        
+        /* Category Headers - Matching Logo Red */
+        .category-title { background: var(--primary-red); color: white; padding: 12px 15px; border-radius: 5px; margin: 25px 0 10px 0; font-size: 1.2rem; font-weight: 600; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
+
+        .product-list { background: white; border-radius: 10px; overflow: hidden; border: 1px solid #eee; }
+        .product-row { display: flex; align-items: center; justify-content: space-between; padding: 15px; border-bottom: 1px solid #f0f0f0; }
+        
+        .info { flex: 2; display: flex; align-items: center; gap: 12px; font-weight: 500; font-size: 1.05rem; }
+        .price-tag { flex: 1; text-align: center; font-weight: 700; color: var(--secondary-red); }
+        .qty-box { flex: 1; text-align: right; }
+        
+        .qty-input { width: 65px; padding: 8px; border: 2px solid #ddd; border-radius: 6px; text-align: center; font-weight: bold; }
+        input[type="checkbox"] { transform: scale(1.5); cursor: pointer; accent-color: var(--primary-red); }
+
+        /* Total Section */
+        .total-display { background: #fff; padding: 20px; border-radius: 10px; margin-top: 20px; border: 3px solid var(--primary-red); text-align: center; font-size: 1.4rem; font-weight: 800; color: var(--primary-red); }
+
+        .order-footer { background: white; padding: 25px; border-radius: 15px; margin-top: 20px; box-shadow: 0 -5px 20px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        h3 { color: var(--secondary-red); margin-bottom: 15px; }
+        .input-field { width: 100%; padding: 15px; margin: 10px 0; border: 2px solid #eee; border-radius: 8px; font-size: 1rem; transition: 0.3s; }
+        .input-field:focus { border-color: var(--primary-red); outline: none; }
+        
+        /* Order Button - Animated */
+        .submit-btn { background: var(--primary-red); color: white; width: 100%; padding: 20px; border: none; border-radius: 10px; font-size: 1.3rem; font-weight: 700; cursor: pointer; margin-top: 15px; transition: 0.3s; box-shadow: 0 4px 15px rgba(228, 30, 38, 0.3); }
+        .submit-btn:hover { background: var(--secondary-red); transform: translateY(-2px); }
+
+        footer { text-align: center; padding: 40px; color: #666; font-size: 0.9rem; background: #f9f9f9; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <img src="Bapu Dairy logo.jpg" alt="Bapu Dairy Logo" class="logo-img">
+    <div class="tagline">मानविय आहार शाकाहार</div>
+</header>
+
+<div class="container">
+    <form id="orderForm">
+        
+        <div id="product-container"></div>
+
+        <div class="total-display">
+            एकूण देय रक्कम (Total Payable): ₹<span id="grandTotal">0</span>
+        </div>
+
+        <div class="order-footer">
+            <h3>तुमची माहिती (Delivery Details)</h3>
+            <input type="text" id="custName" class="input-field" placeholder="तुमचे पूर्ण नाव (Full Name)" required>
+            <textarea id="custAddr" class="input-field" rows="2" placeholder="पूर्ण पत्ता (House No, Area, Chopda)" required></textarea>
+            
+            <button type="submit" class="submit-btn">WhatsApp वर ऑर्डर बुक करा</button>
+        </div>
+    </form>
+</div>
+
+<footer>
+    <p><strong>BAPU DAIRY - CHOPDA</strong></p>
+    <p>संपर्क: 8767887443</p>
+    <p>&copy; 2026 सर्व हक्क राखीव.</p>
+</footer>
+
+<script>
+    const products = [
+        { name: "दुध (फुल क्रिम)", price: 70, unit: "Liter", cat: "ताजे दुध (Fresh Milk)" },
+        { name: "दुध (टोन्ड)", price: 46, unit: "Liter", cat: "ताजे दुध (Fresh Milk)" },
+        { name: "गाईचे दुध", price: 50, unit: "Liter", cat: "ताजे दुध (Fresh Milk)" },
+        { name: "दही (मलई)", price: 100, unit: "Liter", cat: "दही आणि ताक" },
+        { name: "दही (मलई) 200gm", price: 25, unit: "Cup", cat: "दही आणि ताक" },
+        { name: "कढी ताक", price: 25, unit: "Liter", cat: "दही आणि ताक" },
+        { name: "मसाला ताक 200gm", price: 10, unit: "Pouch", cat: "दही आणि ताक" },
+        { name: "लस्सी 200gm (Pouch)", price: 15, unit: "Pouch", cat: "लस्सी आणि शीतपेये" },
+        { name: "लस्सी 200gm (Cup)", price: 25, unit: "Cup", cat: "लस्सी आणि शीतपेये" },
+        { name: "बदामशेख 200gm", price: 50, unit: "Cup", cat: "लस्सी आणि शीतपेये" },
+        { name: "मलाई पेढे", price: 400, unit: "Kg", cat: "मिठाई आणि मावा" },
+        { name: "मावा", price: 320, unit: "Kg", cat: "मिठाई आणि मावा" },
+        { name: "बासुंदी", price: 260, unit: "Kg", cat: "मिठाई आणि मावा" },
+        { name: "गुलाब जाम", price: 240, unit: "Kg", cat: "मिठाई आणि मावा" },
+        { name: "आम्रखंड श्रीखंड", price: 320, unit: "Kg", cat: "श्रीखंड आणि आम्रखंड" },
+        { name: "केशरी श्रीखंड", price: 320, unit: "Kg", cat: "श्रीखंड आणि आम्रखंड" },
+        { name: "राजभोग श्रीखंड", price: 340, unit: "Kg", cat: "श्रीखंड आणि आम्रखंड" },
+        { name: "तुप (म्हैशीचे)", price: 640, unit: "Liter", cat: "तुप आणि पनीर" },
+        { name: "तुप (गाईचे)", price: 640, unit: "Liter", cat: "तुप आणि पनीर" },
+        { name: "मलई पनीर", price: 400, unit: "Kg", cat: "तुप आणि पनीर" },
+        { name: "लोणी", price: 500, unit: "Kg", cat: "तुप आणि पनीर" },
+        { name: "क्रिम", price: 360, unit: "Kg", cat: "तुप आणि पनीर" },
+        { name: "मलाई चक्का", price: 300, unit: "Kg", cat: "तुप आणि पनीर" },
+        { name: "चहा पावडर", price: 360, unit: "Kg", cat: "इतर उत्पादने" },
+        { name: "मसाला चहा पावडर", price: 400, unit: "Kg", cat: "इतर उत्पादने" },
+        { name: "नमकीन", price: 240, unit: "Kg", cat: "इतर उत्पादने" }
+    ];
+
+    const categories = [...new Set(products.map(p => p.cat))];
+    const container = document.getElementById('product-container');
+
+    categories.forEach(cat => {
+        let catHtml = `<div class="category-title">${cat}</div><div class="product-list">`;
+        products.filter(p => p.cat === cat).forEach(p => {
+            catHtml += `
+                <div class="product-row">
+                    <div class="info">
+                        <input type="checkbox" class="p-check" data-name="${p.name}" data-price="${p.price}">
+                        <span>${p.name}</span>
+                    </div>
+                    <div class="price-tag">₹${p.price}</div>
+                    <div class="qty-box">
+                        <input type="number" class="qty-input" value="1" min="1">
+                    </div>
+                </div>`;
+        });
+        catHtml += `</div>`;
+        container.innerHTML += catHtml;
+    });
+
+    function updateTotal() {
+        let total = 0;
+        document.querySelectorAll('.product-row').forEach(row => {
+            const check = row.querySelector('.p-check');
+            const qty = row.querySelector('.qty-input').value;
+            if(check.checked) {
+                total += (parseInt(check.dataset.price) * parseInt(qty));
+            }
+        });
+        document.getElementById('grandTotal').innerText = total;
+        return total;
+    }
+
+    document.addEventListener('change', updateTotal);
+    document.addEventListener('input', updateTotal);
+
+    document.getElementById('orderForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let items = [];
+        let grandTotal = updateTotal();
+
+        document.querySelectorAll('.product-row').forEach(row => {
+            const check = row.querySelector('.p-check');
+            const qty = row.querySelector('.qty-input').value;
+            if(check.checked) {
+                let subTotal = check.dataset.price * qty;
+                items.push(`- ${check.dataset.name} [Qty: ${qty}] = ₹${subTotal}`);
+            }
+        });
+
+        if(items.length === 0) {
+            alert("कृपया किमान एक उत्पादन निवडा!");
+            return;
+        }
+
+        const name = document.getElementById('custName').value;
+        const addr = document.getElementById('custAddr').value;
+        
+        const msg = `*नवीन ऑर्डर: बापू डेअरी*%0A--------------------------%0A*ग्राहक:* ${name}%0A*पत्ता:* ${addr}%0A%0A*ऑर्डर लिस्ट:*%0A${items.join('%0A')}%0A%0A*एकूण बिल (Total Amount): ₹${grandTotal}*%0A--------------------------%0A_कृपया डिलिव्हरी वेळ कन्फर्म करा._`;
+        
+        window.open(`https://wa.me/918767887443?text=${msg}`, '_blank');
+    });
+</script>
+
+</body>
+</html>
